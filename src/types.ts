@@ -45,6 +45,8 @@ export interface Molecule {
 export interface RouteNode {
   id: string;
   moleculeId: string;
+  name?: string;
+  kind?: 'starting' | 'intermediate' | 'product';
   structure: string;
   status: MoleculeStatus;
   yield: string;
@@ -55,6 +57,15 @@ export interface RouteNode {
   y: number;
   stepNumber?: string;
   isConvergence?: boolean;
+  targetProductId?: string;
+  experiments?: {
+    id: string;
+    title: string;
+    yield: string;
+    status: '成功' | '失败' | '进行中';
+    condition?: string;
+    isBest?: boolean;
+  }[];
   convergenceProgress?: {
     total: number;
     completed: number;
@@ -68,6 +79,7 @@ export interface RouteEdge {
   to: string;
   type: 'solid' | 'dashed';
   color: string;
+  label?: string;
   bestYield?: string;
   expCount?: number;
   successCount?: number;
@@ -192,8 +204,9 @@ export interface SynthesisRoute {
   id: string;
   structure: string;
   steps: number;
-  source: '实际' | '策略';
+  source: string;
   type: '实际' | '策略';
+  category: '小试' | '条件优化' | '放大' | '中试' | '验证';
 }
 
 export interface Requirement {

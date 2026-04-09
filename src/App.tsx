@@ -176,76 +176,85 @@ const MOCK_MOLECULES: Molecule[] = [
 ];
 
 const MOCK_NODES: RouteNode[] = [
-  { id: 'node-1', moleculeId: 'S-1', structure: 'https://picsum.photos/seed/s1/100/100', status: '成功', yield: '-', loading: '500mg', expCount: 1, price: '¥20', x: 100, y: 200, stepNumber: 'Step 1' },
-  { id: 'node-2', moleculeId: 'S-2', structure: 'https://picsum.photos/seed/s2/100/100', status: '成功', yield: '-', loading: '300mg', expCount: 1, price: '¥15', x: 100, y: 500, stepNumber: 'Step 2' },
-  { id: 'node-3', moleculeId: 'I-1', structure: 'https://picsum.photos/seed/i1/100/100', status: '进行中', yield: '65%', loading: '200mg', expCount: 3, price: '¥80', x: 500, y: 350, stepNumber: 'Step 3' },
-  { 
-    id: 'node-4', 
-    moleculeId: 'T-1', 
-    structure: 'https://picsum.photos/seed/t1/100/100', 
-    status: '未开始', 
-    yield: '-', 
-    loading: '-', 
-    expCount: 0, 
-    price: '¥500', 
-    x: 900, 
-    y: 350, 
+  { id: 'node-A', moleculeId: 'A', name: '原料 A', kind: 'starting', structure: 'https://picsum.photos/seed/a/100/100', status: '成功', yield: '-', loading: '2.0 g', expCount: 1, price: '¥120', x: 120, y: 140, stepNumber: 'Step 1' },
+  { id: 'node-B', moleculeId: 'B', name: '中间体 B', kind: 'intermediate', structure: 'https://picsum.photos/seed/b/100/100', status: '成功', yield: '81%', loading: '1.2 g', expCount: 2, price: '¥260', x: 360, y: 140, stepNumber: 'Step 2' },
+  { id: 'node-C', moleculeId: 'C', name: '中间体 C', kind: 'intermediate', structure: 'https://picsum.photos/seed/c/100/100', status: '成功', yield: '76%', loading: '820 mg', expCount: 2, price: '¥420', x: 620, y: 140, stepNumber: 'Step 3' },
+  {
+    id: 'node-D',
+    moleculeId: 'D',
+    name: '中间体 D',
+    kind: 'intermediate',
+    structure: 'https://picsum.photos/seed/d/100/100',
+    status: '进行中',
+    yield: '-',
+    loading: '460 mg',
+    expCount: 3,
+    price: '¥860',
+    x: 900,
+    y: 140,
     stepNumber: 'Step 4',
+    experiments: [
+      { id: 'EXP-D-01', title: 'D 小试批次 01', yield: '58%', status: '成功', condition: 'Pd/XPhos, THF, 75°C' },
+      { id: 'EXP-D-02', title: 'D 小试批次 02', yield: '72%', status: '成功', condition: 'Pd2(dba)3, K3PO4, 80°C', isBest: true },
+      { id: 'EXP-D-03', title: 'D 条件优化 03', yield: '35%', status: '失败', condition: 'CuI, DMF, 110°C' }
+    ]
+  },
+  { id: 'node-FP1', moleculeId: 'FP1', name: '终产物 FP1', kind: 'product', structure: 'https://picsum.photos/seed/fp1/100/100', status: '未开始', yield: '-', loading: '-', expCount: 0, price: '¥1800', x: 1180, y: 140, stepNumber: 'Step 5' },
+  { id: 'node-L', moleculeId: 'L', name: '原料 L', kind: 'starting', structure: 'https://picsum.photos/seed/l/100/100', status: '成功', yield: '-', loading: '1.5 g', expCount: 1, price: '¥95', x: 120, y: 430, stepNumber: 'Step 1' },
+  {
+    id: 'node-E',
+    moleculeId: 'E',
+    name: '中间体 E',
+    kind: 'intermediate',
+    structure: 'https://picsum.photos/seed/e/100/100',
+    status: '进行中',
+    yield: '64%',
+    loading: '510 mg',
+    expCount: 2,
+    price: '¥540',
+    x: 500,
+    y: 430,
+    stepNumber: 'Step 2',
+    targetProductId: 'node-FP2',
+    experiments: [
+      { id: 'EXP-E-01', title: 'E 小试 01', yield: '64%', status: '成功', condition: 'Boc2O, Et3N, DCM' },
+      { id: 'EXP-E-02', title: 'E 验证 02', yield: '0%', status: '进行中', condition: '待补充' }
+    ]
+  },
+  {
+    id: 'node-FP2',
+    moleculeId: 'FP2',
+    name: '目标产物 FP2',
+    kind: 'product',
+    structure: 'https://picsum.photos/seed/fp2/100/100',
+    status: '未开始',
+    yield: '-',
+    loading: '-',
+    expCount: 0,
+    price: '¥2600',
+    x: 1180,
+    y: 340,
+    stepNumber: 'Final',
     isConvergence: true,
     convergenceProgress: {
-      total: 3,
-      completed: 2,
+      total: 2,
+      completed: 1,
       branches: [
-        { name: '分支A', status: '成功', yield: '72%' },
-        { name: '分支B', status: '进行中' },
-        { name: '分支C', status: '未开始' }
+        { name: '片段 D', status: '成功', yield: '72%' },
+        { name: '片段 E', status: '进行中', yield: '64%' }
       ]
     }
   },
 ];
 
 const MOCK_EDGES: RouteEdge[] = [
-  { 
-    id: 'edge-1', 
-    from: 'node-1', 
-    to: 'node-3', 
-    type: 'solid', 
-    color: '#10B981', 
-    successCount: 1, 
-    failCount: 0, 
-    bestYield: '85%',
-    dosage: '500mg',
-    priceRange: '¥200-500',
-    experiments: [
-      { id: 'EXP-001', yield: '85%', dosage: '500mg', status: '成功', price: '¥350' }
-    ]
-  },
-  { 
-    id: 'edge-2', 
-    from: 'node-2', 
-    to: 'node-3', 
-    type: 'solid', 
-    color: '#3B82F6', 
-    successCount: 1, 
-    failCount: 1, 
-    bestYield: '65%',
-    dosage: '300mg',
-    priceRange: '¥150-400',
-    experiments: [
-      { id: 'EXP-002', yield: '65%', dosage: '300mg', status: '成功', price: '¥280' },
-      { id: 'EXP-003', yield: '12%', dosage: '300mg', status: '失败', price: '¥280' }
-    ]
-  },
-  { 
-    id: 'edge-3', 
-    from: 'node-3', 
-    to: 'node-4', 
-    type: 'dashed', 
-    color: '#94A3B8', 
-    successCount: 0, 
-    failCount: 0,
-    experiments: []
-  },
+  { id: 'edge-A-B', from: 'node-A', to: 'node-B', type: 'solid', color: '#10B981', label: 'A→B', successCount: 1, failCount: 0, bestYield: '81%', dosage: '2.0 g', priceRange: '¥200-400', experiments: [{ id: 'EXP-AB-01', title: 'A-B 小试', yield: '81%', dosage: '2.0 g', status: '成功', price: '¥320' }] },
+  { id: 'edge-B-C', from: 'node-B', to: 'node-C', type: 'solid', color: '#10B981', label: 'B→C', successCount: 1, failCount: 0, bestYield: '76%', dosage: '1.2 g', priceRange: '¥300-500', experiments: [{ id: 'EXP-BC-01', title: 'B-C 小试', yield: '76%', dosage: '1.2 g', status: '成功', price: '¥410' }] },
+  { id: 'edge-C-D', from: 'node-C', to: 'node-D', type: 'solid', color: '#F59E0B', label: 'C→D', successCount: 2, failCount: 1, bestYield: '72%', dosage: '820 mg', priceRange: '¥500-900', experiments: [{ id: 'EXP-CD-01', title: 'C-D 条件优化', yield: '72%', dosage: '820 mg', status: '成功', price: '¥630' }] },
+  { id: 'edge-D-FP1', from: 'node-D', to: 'node-FP1', type: 'dashed', color: '#94A3B8', label: 'D→FP1', successCount: 0, failCount: 0, experiments: [] },
+  { id: 'edge-L-E', from: 'node-L', to: 'node-E', type: 'solid', color: '#10B981', label: 'L→E', successCount: 1, failCount: 0, bestYield: '64%', dosage: '1.5 g', priceRange: '¥180-260', experiments: [{ id: 'EXP-LE-01', title: 'L-E 小试', yield: '64%', dosage: '1.5 g', status: '成功', price: '¥240' }] },
+  { id: 'edge-E-FP2', from: 'node-E', to: 'node-FP2', type: 'solid', color: '#3B82F6', label: 'E→FP2', successCount: 0, failCount: 0, experiments: [{ id: 'EXP-EFP2-01', title: 'E-FP2 拼接验证', yield: '0%', dosage: '510 mg', status: '进行中', price: '¥780' }] },
+  { id: 'edge-D-FP2', from: 'node-D', to: 'node-FP2', type: 'solid', color: '#3B82F6', label: 'D+E→FP2', successCount: 0, failCount: 0, experiments: [{ id: 'EXP-DFP2-01', title: 'D-E 汇聚拼接', yield: '0%', dosage: '460 mg', status: '进行中', price: '¥920' }] },
 ];
 
 const MOCK_EXPERIMENTS: Experiment[] = [
@@ -270,8 +279,8 @@ const MOCK_EXPERIMENTS: Experiment[] = [
 ];
 
 const MOCK_ROUTES: SynthesisRoute[] = [
-  { id: 'R01', structure: 'https://picsum.photos/seed/r1/150/80', steps: 4, source: '策略', type: '策略' },
-  { id: 'R02', structure: 'https://picsum.photos/seed/r2/150/80', steps: 5, source: '实际', type: '实际' },
+  { id: 'R01', structure: 'https://picsum.photos/seed/r1/150/80', steps: 5, source: '文献导入', type: '策略', category: '小试' },
+  { id: 'R02', structure: 'https://picsum.photos/seed/r2/150/80', steps: 3, source: '实验沉淀', type: '实际', category: '条件优化' },
 ];
 
 const MOCK_REQUIREMENTS: Requirement[] = [
@@ -1213,6 +1222,7 @@ function MoleculeDetails({ molecule, onBack, onViewRoute }: { molecule: Molecule
   const [routes, setRoutes] = useState<SynthesisRoute[]>(molecule.status === '待分配' ? [] : MOCK_ROUTES);
   const [showRetrosynthesisDrawer, setShowRetrosynthesisDrawer] = useState(false);
   const [selectedRetroRoutes, setSelectedRetroRoutes] = useState<string[]>([]);
+  const [selectedRouteCategory, setSelectedRouteCategory] = useState<SynthesisRoute['category']>('小试');
 
   const handleImportRoute = (type: string) => {
     const routeType: '实际' | '策略' = type === '逆合成推荐' ? '策略' : '实际';
@@ -1221,7 +1231,8 @@ function MoleculeDetails({ molecule, onBack, onViewRoute }: { molecule: Molecule
       structure: 'structure-new',
       steps: Math.floor(Math.random() * 5) + 3,
       source: routeType,
-      type: routeType
+      type: routeType,
+      category: selectedRouteCategory,
     };
     setRoutes([...routes, newRoute]);
     if (type === '上传 CDXML' || type === '文献图片 OCSR') {
@@ -1236,11 +1247,27 @@ function MoleculeDetails({ molecule, onBack, onViewRoute }: { molecule: Molecule
       structure: 'structure-ai',
       steps: id === 'retro-1' ? 4 : id === 'retro-2' ? 6 : 5,
       source: 'AI 预测',
-      type: '策略' as const
+      type: '策略' as const,
+      category: selectedRouteCategory,
     }));
     setRoutes([...routes, ...imported]);
     setShowRetrosynthesisDrawer(false);
     setSelectedRetroRoutes([]);
+  };
+
+  const duplicateRouteCard = (route: SynthesisRoute) => {
+    setRoutes((prev) => [
+      ...prev,
+      {
+        ...route,
+        id: `${route.id}-COPY-${prev.length + 1}`,
+        source: `${route.source} / 复制`,
+      },
+    ]);
+  };
+
+  const deleteRouteCard = (routeId: string) => {
+    setRoutes((prev) => prev.filter((route) => route.id !== routeId));
   };
 
   return (
@@ -1327,7 +1354,16 @@ function MoleculeDetails({ molecule, onBack, onViewRoute }: { molecule: Molecule
             ))}
           </div>
           {activeTab === 'routes' && (
-            <div className="relative">
+            <div className="relative flex items-center gap-3">
+              <select
+                value={selectedRouteCategory}
+                onChange={(e) => setSelectedRouteCategory(e.target.value as SynthesisRoute['category'])}
+                className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 outline-none"
+              >
+                {['小试', '条件优化', '放大', '中试', '验证'].map((item) => (
+                  <option key={item} value={item}>{item}</option>
+                ))}
+              </select>
               <button 
                 onClick={() => setShowImportMenu(!showImportMenu)}
                 className="bg-indigo-50 text-indigo-600 px-4 py-1.5 rounded-xl text-xs font-bold hover:bg-indigo-100 transition-all flex items-center gap-2"
@@ -1335,6 +1371,7 @@ function MoleculeDetails({ molecule, onBack, onViewRoute }: { molecule: Molecule
                 <Plus size={14} />
                 添加合成路线
               </button>
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">类型: {selectedRouteCategory}</span>
               <AnimatePresence>
                 {showImportMenu && (
                   <>
@@ -1410,19 +1447,35 @@ function MoleculeDetails({ molecule, onBack, onViewRoute }: { molecule: Molecule
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-xs font-bold text-indigo-600">{route.id}</span>
-                        <span className={cn(
-                          "text-[10px] font-bold px-2 py-0.5 rounded-full",
-                          route.type === '策略' ? "bg-indigo-100 text-indigo-700" : "bg-emerald-100 text-emerald-700"
-                        )}>
-                          {route.type}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className={cn(
+                            "text-[10px] font-bold px-2 py-0.5 rounded-full",
+                            route.type === '策略' ? "bg-indigo-100 text-indigo-700" : "bg-emerald-100 text-emerald-700"
+                          )}>
+                            {route.type}
+                          </span>
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+                            {route.category}
+                          </span>
+                        </div>
                       </div>
                       <p className="text-xs text-slate-500 mb-1">反应步数: <span className="font-bold text-slate-700">{route.steps} 步</span></p>
                       <p className="text-xs text-slate-500">来源: <span className="font-bold text-slate-700">{route.source}</span></p>
                     </div>
                     <div className="flex flex-col justify-center gap-2 opacity-0 group-hover:opacity-100 transition-all">
                       <button className="p-2 bg-white rounded-lg border border-slate-200 text-slate-400 hover:text-indigo-600 hover:border-indigo-200"><Maximize2 size={16} /></button>
-                      <button className="p-2 bg-white rounded-lg border border-slate-200 text-slate-400 hover:text-rose-600 hover:border-rose-200"><Plus className="rotate-45" size={16} /></button>
+                      <button
+                        onClick={() => duplicateRouteCard(route)}
+                        className="p-2 bg-white rounded-lg border border-slate-200 text-slate-400 hover:text-indigo-600 hover:border-indigo-200"
+                      >
+                        <Copy size={16} />
+                      </button>
+                      <button
+                        onClick={() => deleteRouteCard(route.id)}
+                        className="p-2 bg-white rounded-lg border border-slate-200 text-slate-400 hover:text-rose-600 hover:border-rose-200"
+                      >
+                        <Plus className="rotate-45" size={16} />
+                      </button>
                     </div>
                   </div>
                 ))
@@ -1631,14 +1684,25 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
   const [history, setHistory] = useState<{nodes: RouteNode[], edges: RouteEdge[]}[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [hoveredIconId, setHoveredIconId] = useState<string | null>(null);
-  const [viewType, setViewType] = useState<'canvas' | 'split' | 'list'>('canvas');
   const [isOverviewCollapsed, setIsOverviewCollapsed] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isDraggingCanvas, setIsDraggingCanvas] = useState(false);
+  const [copiedNodeId, setCopiedNodeId] = useState<string | null>(null);
 
   // Constants for node size
   const NODE_W = 144; // w-36
   const NODE_H = 140;
+  const activeNode = nodes.find((node) => node.id === selectedNodeId) || null;
+  const edgeDetails = useMemo(() => {
+    return edges.map((edge) => {
+      const relatedNode = nodes.find((node) => node.id === edge.to);
+      return {
+        ...edge,
+        routeType: edge.type === 'dashed' ? '验证' : edge.bestYield ? '条件优化' : '小试',
+        relatedNodeName: relatedNode?.name || relatedNode?.moleculeId || edge.to,
+      };
+    });
+  }, [edges, nodes]);
 
   const onEdgeClickLocal = (edgeId: string) => {
     setSelectedEdgeId(edgeId);
@@ -1684,8 +1748,7 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
           experiments: []
         };
         const updatedEdges = [...edges, newEdge];
-        setEdges(updatedEdges);
-        saveToHistory(nodes, updatedEdges);
+        updateCanvas(nodes, updatedEdges);
         return;
       }
     }
@@ -1699,6 +1762,174 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
     if (newHistory.length > 20) newHistory.shift();
     setHistory(newHistory);
     setHistoryIndex(newHistory.length - 1);
+  };
+
+  useEffect(() => {
+    if (history.length === 0) {
+      saveToHistory(nodes, edges);
+    }
+  }, []);
+
+  const updateCanvas = (newNodes: RouteNode[], newEdges: RouteEdge[]) => {
+    setNodes(newNodes);
+    setEdges(newEdges);
+    saveToHistory(newNodes, newEdges);
+  };
+
+  const deleteNodeById = (nodeId: string) => {
+    const nextNodes = nodes.filter((node) => node.id !== nodeId);
+    const nextEdges = edges.filter((edge) => edge.from !== nodeId && edge.to !== nodeId);
+    updateCanvas(nextNodes, nextEdges);
+    setSelectedNodeId(selectedNodeId === nodeId ? null : selectedNodeId);
+    setSelectedNodes((prev) => prev.filter((id) => id !== nodeId));
+    if (copiedNodeId === nodeId) setCopiedNodeId(null);
+  };
+
+  const deleteEdgeById = (edgeId: string) => {
+    const nextEdges = edges.filter((edge) => edge.id !== edgeId);
+    updateCanvas(nodes, nextEdges);
+    setSelectedEdgeId(selectedEdgeId === edgeId ? null : selectedEdgeId);
+    setHoveredIconId(null);
+  };
+
+  const markBestExperiment = (nodeId: string, experimentId: string) => {
+    const nextNodes = nodes.map((node) => {
+      if (node.id !== nodeId) return node;
+      const experiments = (node.experiments || []).map((exp) => ({
+        ...exp,
+        isBest: exp.id === experimentId,
+      }));
+      const bestExperiment = experiments.find((exp) => exp.id === experimentId);
+      return {
+        ...node,
+        experiments,
+        yield: bestExperiment?.yield || node.yield,
+      };
+    });
+    updateCanvas(nextNodes, edges);
+  };
+
+  const createBranchFromNode = (nodeId: string) => {
+    const sourceNode = nodes.find((node) => node.id === nodeId);
+    if (!sourceNode) return;
+    const branchIndex = nodes.filter((node) => node.moleculeId.startsWith(sourceNode.moleculeId)).length + 1;
+    const newNodeId = `node-${sourceNode.moleculeId}-${branchIndex}`;
+    const newMoleculeId = `${sourceNode.moleculeId}${branchIndex}`;
+    const targetProductId = sourceNode.targetProductId || 'node-FP2';
+    const newNode: RouteNode = {
+      ...sourceNode,
+      id: newNodeId,
+      moleculeId: newMoleculeId,
+      name: `${sourceNode.name || sourceNode.moleculeId} 分支 ${branchIndex}`,
+      x: sourceNode.x,
+      y: sourceNode.y + 180,
+      status: '未开始',
+      yield: '-',
+      loading: '-',
+      expCount: 1,
+      targetProductId,
+      experiments: [
+        {
+          id: `EXP-${newMoleculeId}-01`,
+          title: `${newMoleculeId} 新分支实验`,
+          yield: '0%',
+          status: '进行中',
+          condition: '待填写条件',
+        },
+      ],
+    };
+    const newEdge: RouteEdge = {
+      id: `edge-${newNodeId}-${targetProductId}`,
+      from: newNodeId,
+      to: targetProductId,
+      type: 'dashed',
+      color: '#94A3B8',
+      label: `${newMoleculeId}→FP2`,
+      experiments: [
+        { id: `EXP-${newMoleculeId}-FP2`, title: `${newMoleculeId}-FP2 拼接`, yield: '0%', dosage: '待填写', status: '进行中', price: '¥0' }
+      ],
+    };
+    const nextNodes = [...nodes, newNode].map((node) => {
+      if (node.id !== targetProductId || !node.convergenceProgress) return node;
+      return {
+        ...node,
+        convergenceProgress: {
+          ...node.convergenceProgress,
+          total: node.convergenceProgress.total + 1,
+          branches: [...node.convergenceProgress.branches, { name: newMoleculeId, status: '进行中' }],
+        },
+      };
+    });
+    updateCanvas(nextNodes, [...edges, newEdge]);
+    setSelectedNodeId(newNodeId);
+    setSelectedNodes([newNodeId]);
+  };
+
+  const mergeCopiedNodeToTarget = (targetNodeId: string) => {
+    if (!copiedNodeId || copiedNodeId === targetNodeId) return;
+    const edgeExists = edges.some((edge) => edge.from === copiedNodeId && edge.to === targetNodeId);
+    if (edgeExists) {
+      setContextMenu(null);
+      return;
+    }
+    const nextEdges = [
+      ...edges,
+      {
+        id: `edge-merge-${copiedNodeId}-${targetNodeId}-${Date.now()}`,
+        from: copiedNodeId,
+        to: targetNodeId,
+        type: 'dashed' as const,
+        color: '#94A3B8',
+        label: '关联合并',
+        experiments: [],
+      },
+    ];
+    updateCanvas(nodes, nextEdges);
+    setContextMenu(null);
+  };
+
+  const duplicateRouteFromNode = (startNodeId: string) => {
+    const connectedNodeIds = new Set<string>([startNodeId]);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      edges.forEach((edge) => {
+        if (connectedNodeIds.has(edge.from) || connectedNodeIds.has(edge.to)) {
+          if (!connectedNodeIds.has(edge.from)) {
+            connectedNodeIds.add(edge.from);
+            changed = true;
+          }
+          if (!connectedNodeIds.has(edge.to)) {
+            connectedNodeIds.add(edge.to);
+            changed = true;
+          }
+        }
+      });
+    }
+    const nodeMap = new Map<string, string>();
+    const clonedNodes = nodes
+      .filter((node) => connectedNodeIds.has(node.id))
+      .map((node, idx) => {
+        const newId = `${node.id}-copy-${Date.now()}-${idx}`;
+        nodeMap.set(node.id, newId);
+        return {
+          ...node,
+          id: newId,
+          moleculeId: `${node.moleculeId}-副本`,
+          name: `${node.name || node.moleculeId} 副本`,
+          x: node.x + 120,
+          y: node.y + 120,
+        };
+      });
+    const clonedEdges = edges
+      .filter((edge) => connectedNodeIds.has(edge.from) && connectedNodeIds.has(edge.to))
+      .map((edge, idx) => ({
+        ...edge,
+        id: `${edge.id}-copy-${Date.now()}-${idx}`,
+        from: nodeMap.get(edge.from)!,
+        to: nodeMap.get(edge.to)!,
+      }));
+    updateCanvas([...nodes, ...clonedNodes], [...edges, ...clonedEdges]);
   };
 
   const toggleNodeSelection = (id: string) => {
@@ -1744,9 +1975,7 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
 
   const clearCanvas = () => {
     if (confirm('确定要清空画布吗？')) {
-      setNodes([]);
-      setEdges([]);
-      saveToHistory([], []);
+      updateCanvas([], []);
     }
   };
 
@@ -1772,8 +2001,7 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
       y: 100
     };
     const updatedNodes = [...nodes, newNode];
-    setNodes(updatedNodes);
-    saveToHistory(updatedNodes, edges);
+    updateCanvas(updatedNodes, edges);
     setShowLibrary(false);
   };
 
@@ -1807,9 +2035,7 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
 
     const updatedNodes = [...nodes, newNode];
     const updatedEdges = [...edges, ...newEdges];
-    setNodes(updatedNodes);
-    setEdges(updatedEdges);
-    saveToHistory(updatedNodes, updatedEdges);
+    updateCanvas(updatedNodes, updatedEdges);
     setShowPredictionPanel(false);
     setSelectedNodes([]);
   };
@@ -1829,8 +2055,8 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
           </button>
           <div className="h-8 w-px bg-slate-200 mx-2" />
           <div>
-            <h2 className="font-black text-lg text-slate-800 tracking-tight">合成路线设计画布</h2>
-            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">PRJ-2024-001</p>
+            <h2 className="font-black text-lg text-slate-800 tracking-tight">FP2 聚合路线实验设计</h2>
+            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">CS036 / Canvas Route Workspace</p>
           </div>
         </div>
 
@@ -1917,139 +2143,87 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
 
       <div className="flex-1 flex overflow-hidden relative pt-20">
         {viewMode === 'list' ? (
-          <div className="flex-1 p-12 overflow-y-auto bg-white">
-            <div className="max-w-[1600px] mx-auto space-y-12">
-              {/* Table 1: Supplementary Conditions */}
-              <section>
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    <div className="w-2 h-6 bg-indigo-600 rounded-full" />
-                    补充条件 (Supplementary Conditions)
-                  </h3>
-                  <div className="flex items-center gap-2 text-xs text-slate-400 font-bold uppercase tracking-widest">
-                    <Clock size={14} /> 最后更新: 2024-03-31 10:30
+          <div className="flex-1 p-8 overflow-y-auto bg-white">
+            <div className="max-w-[1600px] mx-auto space-y-6">
+              <div className="grid grid-cols-4 gap-4">
+                {[
+                  { label: '汇聚路线', value: 'FP2', tone: 'indigo' },
+                  { label: '节点总数', value: `${nodes.length}`, tone: 'slate' },
+                  { label: '实验步骤', value: `${edges.length}`, tone: 'emerald' },
+                  { label: '进行中实验', value: `${edgeDetails.filter((edge) => edge.experiments?.some((exp) => exp.status === '进行中')).length}`, tone: 'amber' },
+                ].map((item) => (
+                  <div key={item.label} className="rounded-3xl border border-slate-200 bg-slate-50/60 p-5 shadow-sm">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">{item.label}</p>
+                    <p className="mt-3 text-3xl font-black text-slate-800">{item.value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-[28px] border border-slate-200 overflow-hidden shadow-sm">
+                <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-6 py-4">
+                  <div>
+                    <h3 className="text-lg font-black text-slate-800">路线列表视图</h3>
+                    <p className="text-xs text-slate-400 mt-1">默认按汇聚目标 FP2 展示每一步的状态、类型、最佳实验与产出</p>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                    <Clock size={14} />
+                    最近更新 2026-04-08 10:30
                   </div>
                 </div>
-                
-                <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm overflow-x-auto">
-                  <table className="w-full text-left border-collapse min-w-[1200px]">
-                    <thead>
-                      <tr className="bg-slate-50 border-b border-slate-200">
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">No.</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">反应物 1</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">重量 (mg)</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">重量 100%</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">摩尔数 (mmol)</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">反应物 2</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">当量 (Eq.)</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">试剂 (Reagent)</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">质量比</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">溶剂 (Solvent)</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">温度 (°C)</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">时间 (h)</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">N2 保护</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">分析方法</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">进样量 (μL)</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {[1, 2, 3, 4].map(i => (
-                        <tr key={i} className="hover:bg-slate-50/50 transition-colors">
-                          <td className="px-4 py-4 text-xs font-bold text-slate-400">{i}</td>
-                          <td className="px-4 py-4 text-xs font-bold text-slate-700">4-溴吡啶</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">150.0</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">150.0</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">0.95</td>
-                          <td className="px-4 py-4 text-xs font-bold text-slate-700">苯硼酸</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">1.2</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">Pd(PPh3)4</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">0.05</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">THF</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">80</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">4</td>
-                          <td className="px-4 py-4 text-xs text-emerald-600 font-bold">Yes</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">HPLC</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">1.0</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
 
-              {/* Table 2: Material Summary Table */}
-              <section>
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    <div className="w-2 h-6 bg-emerald-600 rounded-full" />
-                    材料汇总表 (Material Summary Table)
-                  </h3>
-                </div>
-                
-                <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm overflow-x-auto">
-                  <table className="w-full text-left border-collapse min-w-[1200px]">
-                    <thead>
-                      <tr className="bg-slate-50 border-b border-slate-200">
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">No.</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">角色</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">化合物</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">重量 (mg)</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">重量 100%</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">纯度</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">状态</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">溶剂</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">体积 (mL)</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">密度</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">收率</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">进料方式</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">准备方式</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">剩余量</th>
-                        <th className="px-4 py-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">备注</th>
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[1320px] text-left">
+                    <thead className="bg-white">
+                      <tr className="border-b border-slate-100">
+                        {['路线', '步骤', '节点', '类型', '状态', '最佳实验', '收率', '投料', '价格', '备注'].map((header) => (
+                          <th key={header} className="px-6 py-4 text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">
+                            {header}
+                          </th>
+                        ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {[
-                        { role: 'SM', name: '4-溴吡啶', weight: '150', purity: '98%', status: '充足', solvent: '-', vol: '-', density: '-', yield: '85%', feed: '固体', prep: '称量', remain: '500mg' },
-                        { role: 'Reagent', name: 'Pd(PPh3)4', weight: '55', purity: '99%', status: '紧缺', solvent: '-', vol: '-', density: '-', yield: '-', feed: '固体', prep: '手套箱', remain: '10g' },
-                        { role: 'Solvent', name: 'THF', weight: '-', purity: 'AR', status: '充足', solvent: 'THF', vol: '10', density: '0.889', yield: '-', feed: '液体', prep: '脱气', remain: '4L' },
-                      ].map((item, i) => (
-                        <tr key={i} className="hover:bg-slate-50/50 transition-colors">
-                          <td className="px-4 py-4 text-xs font-bold text-slate-400">{i + 1}</td>
-                          <td className="px-4 py-4">
-                            <span className={cn(
-                              "px-2 py-0.5 rounded text-[10px] font-bold",
-                              item.role === 'SM' ? "bg-indigo-100 text-indigo-700" : 
-                              item.role === 'Reagent' ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-700"
-                            )}>
-                              {item.role}
-                            </span>
-                          </td>
-                          <td className="px-4 py-4 text-xs font-bold text-slate-700">{item.name}</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">{item.weight}</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">{item.weight}</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">{item.purity}</td>
-                          <td className="px-4 py-4">
-                            <span className={cn(
-                              "text-[10px] font-bold",
-                              item.status === '充足' ? "text-emerald-600" : "text-amber-600"
-                            )}>
-                              {item.status}
-                            </span>
-                          </td>
-                          <td className="px-4 py-4 text-xs text-slate-600">{item.solvent}</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">{item.vol}</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">{item.density}</td>
-                          <td className="px-4 py-4 text-xs text-emerald-600 font-bold">{item.yield}</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">{item.feed}</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">{item.prep}</td>
-                          <td className="px-4 py-4 text-xs text-slate-600">{item.remain}</td>
-                          <td className="px-4 py-4 text-xs text-slate-400 italic">-</td>
-                        </tr>
-                      ))}
+                    <tbody className="divide-y divide-slate-100 bg-white">
+                      {nodes.map((node, idx) => {
+                        const bestExp = node.experiments?.find((exp) => exp.isBest) || node.experiments?.[0];
+                        const incomingCount = edges.filter((edge) => edge.to === node.id).length;
+                        return (
+                          <tr key={node.id} className="hover:bg-slate-50/70 transition-colors">
+                            <td className="px-6 py-4 text-xs font-bold text-indigo-600">{node.id.includes('FP') ? '汇聚终点' : incomingCount > 1 ? '聚合支路' : '线性支路'}</td>
+                            <td className="px-6 py-4 text-xs font-bold text-slate-700">{node.stepNumber || `Step ${idx + 1}`}</td>
+                            <td className="px-6 py-4">
+                              <div>
+                                <p className="text-sm font-bold text-slate-800">{node.moleculeId}</p>
+                                <p className="text-xs text-slate-400">{node.name || '未命名节点'}</p>
+                              </div>
+                            </td>
+                            <td className="px-6 py-4">
+                              <span className={cn(
+                                "rounded-full px-2.5 py-1 text-[10px] font-black",
+                                node.kind === 'product' ? "bg-violet-100 text-violet-700" : node.kind === 'intermediate' ? "bg-indigo-100 text-indigo-700" : "bg-slate-100 text-slate-700"
+                              )}>
+                                {node.kind === 'product' ? '目标产物' : node.kind === 'intermediate' ? '中间体' : '起始原料'}
+                              </span>
+                            </td>
+                            <td className="px-6 py-4">
+                              <span className={cn(
+                                "text-xs font-bold",
+                                node.status === '成功' ? "text-emerald-600" : node.status === '进行中' ? "text-amber-600" : "text-slate-500"
+                              )}>
+                                {node.status}
+                              </span>
+                            </td>
+                            <td className="px-6 py-4 text-xs text-slate-600">{bestExp?.title || '-'}</td>
+                            <td className="px-6 py-4 text-xs font-bold text-emerald-600">{bestExp?.yield || node.yield}</td>
+                            <td className="px-6 py-4 text-xs text-slate-600">{node.loading}</td>
+                            <td className="px-6 py-4 text-xs text-slate-600">{node.price}</td>
+                            <td className="px-6 py-4 text-xs text-slate-400">{node.isConvergence ? '系统自动识别为汇聚点' : bestExp?.condition || '-'}</td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
-              </section>
+              </div>
             </div>
           </div>
         ) : (
@@ -2194,6 +2368,7 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
                 animate={{ opacity: 1, scale: 1 }}
                 onClick={(e) => {
                   e.stopPropagation();
+                  setSelectedNodeId(node.id);
                   toggleNodeSelection(node.id);
                 }}
                 onContextMenu={(e) => {
@@ -2204,7 +2379,7 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
                 onMouseLeave={() => setHoveredNode(null)}
                 className={cn(
                   "bg-white rounded-xl border-2 shadow-lg w-36 overflow-hidden group transition-all cursor-pointer relative",
-                  selectedNodes.includes(node.id) ? "border-indigo-600 ring-4 ring-indigo-100" : "border-slate-200 hover:border-indigo-400"
+                  selectedNodes.includes(node.id) || selectedNodeId === node.id ? "border-indigo-600 ring-4 ring-indigo-100" : "border-slate-200 hover:border-indigo-400"
                 )}
               >
                 {/* Status Indicator */}
@@ -2217,13 +2392,25 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
                 </div>
                 
                 <div className="absolute top-2 right-2 z-10">
-                  <span className={cn(
-                    "text-[7px] font-bold px-1 py-0.5 rounded uppercase",
-                    node.moleculeId.startsWith('S') ? "bg-slate-100 text-slate-500" : 
-                    node.moleculeId.startsWith('I') ? "bg-indigo-100 text-indigo-600" : "bg-purple-100 text-purple-600"
-                  )}>
-                    {node.moleculeId.startsWith('S') ? '原料' : node.moleculeId.startsWith('I') ? '中间体' : '产物'}
-                  </span>
+                  <div className="flex items-center gap-1">
+                    <span className={cn(
+                      "text-[7px] font-bold px-1 py-0.5 rounded uppercase",
+                      node.kind === 'starting' ? "bg-slate-100 text-slate-500" :
+                      node.kind === 'intermediate' ? "bg-indigo-100 text-indigo-600" : "bg-purple-100 text-purple-600"
+                    )}>
+                      {node.kind === 'starting' ? '原料' : node.kind === 'intermediate' ? '中间体' : '产物'}
+                    </span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        deleteNodeById(node.id);
+                      }}
+                      className="rounded-md bg-white/90 p-1 text-slate-400 shadow-sm transition-all hover:bg-rose-50 hover:text-rose-600"
+                      title="删除节点"
+                    >
+                      <X size={12} />
+                    </button>
+                  </div>
                 </div>
 
                 <div className="p-2 pt-6 flex flex-col items-center">
@@ -2232,6 +2419,10 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
                   </div>
                   
                   <div className="w-full space-y-2">
+                    <div className="px-1">
+                      <p className="truncate text-center text-[10px] font-black text-slate-700">{node.name || node.moleculeId}</p>
+                    </div>
+
                     {/* Compact Data Row */}
                     <div className="flex items-center justify-between px-1.5 py-1 bg-slate-50/80 rounded-lg border border-slate-100">
                       <div className="flex flex-col items-center">
@@ -2324,7 +2515,10 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
                     className="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden w-[220px] pointer-events-auto"
                   >
                     <div className="p-3 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
-                      <h4 className="text-xs font-bold text-slate-700">关联实验</h4>
+                      <div>
+                        <h4 className="text-xs font-bold text-slate-700">关联实验</h4>
+                        <p className="text-[10px] text-slate-400">{edge.label || `${edge.from}→${edge.to}`}</p>
+                      </div>
                       <button onClick={() => setHoveredIconId(null)} className="text-slate-400 hover:text-slate-600"><X size={14} /></button>
                     </div>
                     <div className="p-2 max-h-[150px] overflow-y-auto space-y-1.5">
@@ -2373,6 +2567,13 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
                         <Plus size={14} />
                         创建实验
                       </button>
+                      <button
+                        onClick={() => deleteEdgeById(edge.id)}
+                        className="w-full py-2 bg-white border border-rose-200 text-rose-600 rounded-xl text-[10px] font-bold flex items-center justify-center gap-2 hover:bg-rose-50 transition-all active:scale-95"
+                      >
+                        <Trash2 size={14} />
+                        删除路线
+                      </button>
                     </div>
                   </motion.div>
                 </div>
@@ -2381,6 +2582,108 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
           </AnimatePresence>
         </div>
       </div>
+
+        <AnimatePresence>
+          {activeNode && (
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              className={cn(
+                "absolute right-0 top-0 bottom-0 z-[55] w-[360px] border-l border-slate-200 bg-white shadow-2xl",
+                viewMode === 'split' ? "mr-80" : ""
+              )}
+            >
+              <div className="flex h-full flex-col pt-20">
+                <div className="flex items-start justify-between border-b border-slate-100 px-6 py-5">
+                  <div>
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">中间体详情</p>
+                    <h3 className="mt-2 text-lg font-black text-slate-800">{activeNode.moleculeId}</h3>
+                    <p className="text-xs text-slate-400">{activeNode.name || '未命名化合物'}</p>
+                  </div>
+                  <button onClick={() => setSelectedNodeId(null)} className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600">
+                    <X size={16} />
+                  </button>
+                </div>
+
+                <div className="space-y-5 overflow-y-auto px-6 py-6">
+                  <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+                    <p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-400">当前批次</p>
+                    <div className="mt-3 grid grid-cols-3 gap-3 text-center">
+                      <div className="rounded-xl bg-white p-3">
+                        <p className="text-[10px] text-slate-400">状态</p>
+                        <p className="mt-1 text-xs font-bold text-slate-700">{activeNode.status}</p>
+                      </div>
+                      <div className="rounded-xl bg-white p-3">
+                        <p className="text-[10px] text-slate-400">收率</p>
+                        <p className="mt-1 text-xs font-bold text-emerald-600">{activeNode.yield}</p>
+                      </div>
+                      <div className="rounded-xl bg-white p-3">
+                        <p className="text-[10px] text-slate-400">投料</p>
+                        <p className="mt-1 text-xs font-bold text-slate-700">{activeNode.loading}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl border border-slate-200">
+                    <div className="border-b border-slate-100 px-4 py-3">
+                      <p className="text-sm font-black text-slate-800">合成实验列表</p>
+                      <p className="mt-1 text-xs text-slate-400">点击“最佳实验”可将该实验收率回填到节点卡片</p>
+                    </div>
+                    <div className="divide-y divide-slate-100">
+                      {(activeNode.experiments || []).length > 0 ? (
+                        (activeNode.experiments || []).map((experiment) => (
+                          <div key={experiment.id} className="space-y-3 px-4 py-4">
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <p className="text-sm font-bold text-slate-800">{experiment.title}</p>
+                                <p className="mt-1 text-xs text-slate-400">{experiment.condition || '待补充条件'}</p>
+                              </div>
+                              <span className={cn(
+                                "rounded-full px-2 py-1 text-[10px] font-black",
+                                experiment.status === '成功' ? "bg-emerald-100 text-emerald-700" :
+                                experiment.status === '失败' ? "bg-rose-100 text-rose-700" : "bg-amber-100 text-amber-700"
+                              )}>
+                                {experiment.status}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2">
+                              <div>
+                                <p className="text-[10px] uppercase tracking-[0.15em] text-slate-400">实验收率</p>
+                                <p className="text-sm font-black text-emerald-600">{experiment.yield}</p>
+                              </div>
+                              <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-slate-600">
+                                <input
+                                  type="checkbox"
+                                  checked={!!experiment.isBest}
+                                  onChange={() => markBestExperiment(activeNode.id, experiment.id)}
+                                  className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                                />
+                                最佳实验
+                              </label>
+                            </div>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="px-4 py-8 text-center text-xs text-slate-400">当前节点还没有关联实验</div>
+                      )}
+                    </div>
+                  </div>
+
+                  {activeNode.moleculeId === 'E' && (
+                    <button
+                      onClick={() => createBranchFromNode(activeNode.id)}
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-black text-white shadow-lg shadow-indigo-100 transition-all hover:bg-indigo-700"
+                    >
+                      <GitMerge size={16} />
+                      创建新分支 E2 并连接到 FP2
+                    </button>
+                  )}
+                </div>
+              </div>
+            </motion.aside>
+          )}
+        </AnimatePresence>
 
         {/* Split View Panel */}
         <AnimatePresence>
@@ -2474,6 +2777,7 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
               <p className="text-slate-300 leading-relaxed text-[10px]">
                 <span className="text-white font-bold">平行实验：</span> 拖拽节点到连线上即可触发。<br />
                 <span className="text-white font-bold">聚合路线：</span> 连接多个前置节点到同一个目标节点。
+                {copiedNodeId && <><br /><span className="text-white font-bold">已复制节点：</span> {copiedNodeId}，右键其它卡片可执行“关联合并”。</>}
               </p>
             </div>
           </div>
@@ -2653,14 +2957,47 @@ function RouteCanvas({ onBack, onEdgeClick, onCreateExperiment, nodes, setNodes,
               <button className="w-full px-4 py-2.5 text-left text-sm text-slate-600 hover:bg-slate-50 flex items-center gap-3 transition-colors">
                 <Edit3 size={16} /> 编辑分子
               </button>
-              <button className="w-full px-4 py-2.5 text-left text-sm text-slate-600 hover:bg-slate-50 flex items-center gap-3 transition-colors">
+              <button
+                onClick={() => {
+                  setCopiedNodeId(contextMenu.nodeId);
+                  setContextMenu(null);
+                }}
+                className="w-full px-4 py-2.5 text-left text-sm text-slate-600 hover:bg-slate-50 flex items-center gap-3 transition-colors"
+              >
                 <Copy size={16} /> 复制节点
               </button>
+              <button
+                onClick={() => {
+                  duplicateRouteFromNode(contextMenu.nodeId);
+                  setContextMenu(null);
+                }}
+                className="w-full px-4 py-2.5 text-left text-sm text-slate-600 hover:bg-slate-50 flex items-center gap-3 transition-colors"
+              >
+                <Layers size={16} /> 复制路线
+              </button>
+              {copiedNodeId && copiedNodeId !== contextMenu.nodeId && (
+                <button
+                  onClick={() => mergeCopiedNodeToTarget(contextMenu.nodeId)}
+                  className="w-full px-4 py-2.5 text-left text-sm text-slate-600 hover:bg-slate-50 flex items-center gap-3 transition-colors"
+                >
+                  <GitMerge size={16} /> 关联合并
+                </button>
+              )}
+              {nodes.find((node) => node.id === contextMenu.nodeId)?.moleculeId === 'E' && (
+                <button
+                  onClick={() => {
+                    createBranchFromNode(contextMenu.nodeId);
+                    setContextMenu(null);
+                  }}
+                  className="w-full px-4 py-2.5 text-left text-sm text-slate-600 hover:bg-slate-50 flex items-center gap-3 transition-colors"
+                >
+                  <Plus size={16} /> 创建新分支
+                </button>
+              )}
               <div className="h-px bg-slate-100 my-1" />
               <button 
                 onClick={() => {
-                  setNodes(nodes.filter(n => n.id !== contextMenu.nodeId));
-                  setEdges(edges.filter(e => e.from !== contextMenu.nodeId && e.to !== contextMenu.nodeId));
+                  deleteNodeById(contextMenu.nodeId);
                   setContextMenu(null);
                 }}
                 className="w-full px-4 py-2.5 text-left text-sm text-rose-600 hover:bg-rose-50 flex items-center gap-3 transition-colors"
